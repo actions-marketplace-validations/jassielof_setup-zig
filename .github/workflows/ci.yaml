@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
       - uses: pnpm/action-setup@v6
@@ -46,7 +46,7 @@ jobs:
           - os: macos-15
             version: 0.15.2
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Set up Zig
         id: zig
         uses: ./
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Write test manifest
         shell: bash
         run: printf '.{ .name = .smoke, .version = "0.0.0", .minimum_zig_version = "0.15.2", .dependencies = .{}, .paths = .{"."}, }\n' > build.zig.zon
